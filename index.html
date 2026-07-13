@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 Months With You 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#1a0a10;
+    --bg-mid:#3a1522;
+    --bg-warm:#5c2233;
+    --rose:#e0577c;
+    --rose-soft:#f3a3b8;
+    --gold:#cda15e;
+    --gold-soft:#e8cd9a;
+    --parchment:#f6e9d7;
+    --parchment-dark:#ecd9bc;
+    --ink:#3c2417;
+    --ink-soft:#6b4a37;
+    --white-soft:#fff8f1;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, var(--bg-warm) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 50% at 90% 100%, var(--bg-warm) 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-deep) 100%);
+    background-attachment:fixed;
+    font-family:'Cormorant Garamond', serif;
+    color:var(--white-soft);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- floating hearts ---------- */
+  .hearts-field{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+  }
+  .heart{
+    position:absolute;
+    bottom:-10%;
+    opacity:0;
+    animation-name:floatUp;
+    animation-timing-function:ease-in;
+    animation-iteration-count:infinite;
+    color:var(--rose);
+    filter:drop-shadow(0 0 6px rgba(224,87,124,0.35));
+  }
+  .heart svg{display:block;}
+
+  @keyframes floatUp{
+    0%{
+      transform:translate(0,0) rotate(-6deg) scale(var(--s,1));
+      opacity:0;
+    }
+    8%{opacity:var(--o,0.55);}
+    50%{
+      transform:translate(var(--sway,24px), -55vh) rotate(6deg) scale(var(--s,1));
+    }
+    92%{opacity:var(--o,0.55);}
+    100%{
+      transform:translate(calc(var(--sway,24px) * -1), -108vh) rotate(-6deg) scale(var(--s,1));
+      opacity:0;
+    }
+  }
+
+  /* ---------- layout ---------- */
+  .stage{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:8vh 20px 10vh;
+    text-align:center;
+  }
+
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:13px;
+    color:var(--gold-soft);
+    margin-bottom:14px;
+    opacity:0.85;
+  }
+
+  .title{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(28px, 5vw, 46px);
+    margin:0 0 34px;
+    color:var(--white-soft);
+    text-shadow:0 0 30px rgba(224,87,124,0.25);
+  }
+
+  /* ---------- date box ---------- */
+  .date-box{
+    background:linear-gradient(180deg, rgba(255,248,241,0.08), rgba(255,248,241,0.03));
+    border:1px solid rgba(205,161,94,0.35);
+    border-radius:6px;
+    padding:20px 32px;
+    max-width:400px;
+    margin-bottom:46px;
+    backdrop-filter:blur(6px);
+    position:relative;
+  }
+  .date-box::before,
+  .date-box::after{
+    content:"";
+    position:absolute;
+    width:9px;
+    height:9px;
+    border:1px solid var(--gold);
+    top:-1px;
+    left:-1px;
+    border-right:none;
+    border-bottom:none;
+  }
+  .date-box::after{
+    left:auto;
+    right:-1px;
+    top:auto;
+    bottom:-1px;
+    border:1px solid var(--gold);
+    border-left:none;
+    border-top:none;
+  }
+  .date-box .note{
+    font-size:19px;
+    font-style:italic;
+    color:var(--rose-soft);
+    margin:0 0 8px;
+  }
+  .date-box .counter{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--gold-soft);
+    margin:0 0 6px;
+    letter-spacing:0.01em;
+  }
+  .date-box .since{
+    font-size:14px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(255,248,241,0.55);
+    margin:0;
+  }
+
+  /* ---------- envelope ---------- */
+  .envelope-wrap{
+    position:relative;
+    width:min(78vw, 340px);
+    cursor:pointer;
+    user-select:none;
+  }
+  .envelope-hint{
+    font-size:15px;
+    letter-spacing:0.08em;
+    color:rgba(255,248,241,0.55);
+    margin-top:22px;
+    font-style:italic;
+  }
+
+  .envelope{
+    position:relative;
+    width:100%;
+    aspect-ratio:3/2;
+    transition:transform .35s ease;
+  }
+  .envelope-wrap:hover .envelope{
+    transform:translateY(-6px);
+  }
+
+  .env-shadow{
+    position:absolute;
+    left:8%;
+    right:8%;
+    bottom:-16px;
+    height:22px;
+    background:radial-gradient(ellipse, rgba(0,0,0,0.45), transparent 70%);
+    filter:blur(4px);
+  }
+
+  .env-body{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+    border-radius:4px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.05) inset;
+  }
+
+  .env-body::before,
+  .env-body::after{
+    content:"";
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-top:76px solid transparent;
+  }
+  .env-flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:62%;
+    clip-path:polygon(0 0, 100% 0, 50% 68%);
+    background:linear-gradient(160deg, var(--parchment-dark) 0%, var(--parchment) 100%);
+    border-radius:4px 4px 0 0;
+    z-index:2;
+    transform-origin:top center;
+    transition:transform .6s cubic-bezier(.6,-0.28,.4,1.4);
+  }
+  .envelope-wrap.opening .env-flap{
+    transform:rotateX(180deg);
+  }
+
+  .env-crease{
+    position:absolute;
+    inset:0;
+    z-index:1;
+  }
+  .env-crease::before,
+  .env-crease::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:0;
+    height:0;
+    border-bottom:70% solid rgba(60,36,23,0.06);
+  }
+  .env-crease::before{
+    left:0;
+    border-left:50% solid transparent;
+    border-bottom-width:0;
+    border-top:70% solid rgba(60,36,23,0.05);
+    top:0;
+    border-left-width:50%;
+    border-right:0;
+    width:50%;
+  }
+
+  .seal{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:56px;
+    height:56px;
+    transform:translate(-50%,-50%);
+    z-index:3;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e0577c 0%, #b23d5c 55%, #7d2740 100%);
+    box-shadow:0 6px 14px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.25);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:transform .3s ease;
+  }
+  .seal svg{width:26px;height:26px;fill:var(--white-soft);opacity:0.9;}
+  .envelope-wrap:hover .seal{transform:translate(-50%,-50%) scale(1.06);}
+
+  .env-lines{
+    position:absolute;
+    left:14%;
+    right:14%;
+    top:66%;
+    z-index:1;
+  }
+  .env-lines div{
+    height:1px;
+    background:rgba(60,36,23,0.12);
+    margin-bottom:10px;
+  }
+  .env-lines div:nth-child(1){width:70%;}
+  .env-lines div:nth-child(2){width:50%;}
+
+  @keyframes pulseSeal{
+    0%,100%{box-shadow:0 6px 14px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.25), 0 0 0 0 rgba(224,87,124,0.5);}
+    50%{box-shadow:0 6px 14px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.25), 0 0 0 10px rgba(224,87,124,0);}
+  }
+  .seal{animation:pulseSeal 2.4s ease-in-out infinite;}
+
+  /* ---------- modal shared ---------- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,6,10,0.82);
+    backdrop-filter:blur(8px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .4s ease;
+    padding:20px;
+  }
+  .modal-overlay.visible{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .close-btn{
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:1px solid rgba(255,248,241,0.25);
+    background:rgba(255,248,241,0.05);
+    color:var(--white-soft);
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .2s ease;
+  }
+  .close-btn:hover{background:rgba(255,248,241,0.15);}
+  .close-btn:focus-visible, .lock-input:focus-visible, .seal:focus-visible{
+    outline:2px solid var(--gold-soft);
+    outline-offset:2px;
+  }
+
+  /* ---------- lock modal ---------- */
+  .lock-card{
+    position:relative;
+    background:linear-gradient(180deg, #241019, #33101c);
+    border:1px solid rgba(205,161,94,0.3);
+    border-radius:10px;
+    padding:44px 36px 38px;
+    width:100%;
+    max-width:400px;
+    text-align:center;
+    transform:scale(0.92) translateY(10px);
+    transition:transform .4s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .modal-overlay.visible .lock-card{transform:scale(1) translateY(0);}
+
+  .lock-title{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:22px;
+    margin:0 0 6px;
+    color:var(--white-soft);
+  }
+  .lock-sub{
+    font-size:15px;
+    color:rgba(255,248,241,0.55);
+    margin:0 0 30px;
+    letter-spacing:0.02em;
+  }
+
+  .lock-blocks{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    margin-bottom:22px;
+  }
+  .lock-input{
+    width:56px;
+    height:64px;
+    text-align:center;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--white-soft);
+    background:rgba(255,248,241,0.06);
+    border:1px solid rgba(205,161,94,0.4);
+    border-radius:6px;
+    text-transform:uppercase;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .lock-input:focus{
+    border-color:var(--gold-soft);
+    background:rgba(255,248,241,0.1);
+  }
+  .lock-blocks.shake{animation:shake .45s ease;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-9px);}
+    40%{transform:translateX(8px);}
+    60%{transform:translateX(-6px);}
+    80%{transform:translateX(4px);}
+  }
+  .lock-status{
+    min-height:18px;
+    font-size:14px;
+    color:var(--rose-soft);
+    font-style:italic;
+    margin:0;
+  }
+
+  /* ---------- letter modal ---------- */
+  .letter-card{
+    position:relative;
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:4px;
+    width:100%;
+    max-width:640px;
+    max-height:86vh;
+    overflow-y:auto;
+    padding:56px 46px 60px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.55);
+    transform:scale(0.9) translateY(20px);
+    transition:transform .5s cubic-bezier(.2,.9,.3,1.15);
+    text-align:left;
+  }
+  .modal-overlay.visible .letter-card{transform:scale(1) translateY(0);}
+
+  .letter-card .close-btn{
+    border-color:rgba(60,36,23,0.25);
+    background:rgba(60,36,23,0.06);
+    color:var(--ink);
+  }
+  .letter-card .close-btn:hover{background:rgba(60,36,23,0.14);}
+
+  .letter-heading{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:26px;
+    text-align:center;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  .letter-sub{
+    text-align:center;
+    font-size:15px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 34px;
+  }
+  .letter-body p{
+    font-size:19px;
+    line-height:1.75;
+    margin:0 0 20px;
+    color:var(--ink);
+  }
+  .letter-body p:first-of-type::first-letter{
+    font-family:'Playfair Display', serif;
+    font-size:52px;
+    float:left;
+    line-height:0.8;
+    padding:6px 8px 0 0;
+    color:var(--rose);
+  }
+  .letter-signoff{
+    margin-top:36px;
+    text-align:right;
+  }
+  .letter-signoff .from{
+    font-family:'Parisienne', cursive;
+    font-size:34px;
+    color:var(--rose);
+    display:block;
+  }
+  .letter-signoff .to{
+    font-size:16px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  /* scrollbar for letter */
+  .letter-card::-webkit-scrollbar{width:8px;}
+  .letter-card::-webkit-scrollbar-thumb{background:rgba(60,36,23,0.25);border-radius:8px;}
+
+  @media (max-width:480px){
+    .letter-card{padding:40px 22px 44px;}
+    .lock-card{padding:34px 20px 30px;}
+    .lock-input{width:46px;height:56px;font-size:22px;}
+    .lock-blocks{gap:10px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .heart, .seal{animation:none !important;}
+    .envelope, .env-flap, .lock-card, .letter-card, .modal-overlay{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-field" id="heartsField" aria-hidden="true"></div>
+
+<div class="stage">
+  <p class="eyebrow">Nine Months Together</p>
+  <h1 class="title">Happy Monthsary, My Love</h1>
+
+  <div class="date-box">
+    <p class="note">Hey Sweetheart, a special gift for you 💌</p>
+    <p class="counter" id="counter">calculating...</p>
+    <p class="since">Together since October 9, 2025</p>
+  </div>
+
+  <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Open your gift">
+    <div class="envelope">
+      <div class="env-shadow"></div>
+      <div class="env-body">
+        <div class="env-lines"><div></div><div></div></div>
+      </div>
+      <div class="env-flap"></div>
+      <div class="seal" id="sealBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.9 1.4 6.4 4.3 5 6.6 3.9 9.3 4.8 12 7.9 14.7 4.8 17.4 3.9 19.7 5c2.9 1.4 3.7 4.9 1.6 7.9C18.7 16.7 12 21 12 21z"/></svg>
+      </div>
+    </div>
+    <p class="envelope-hint">tap the seal to open</p>
+  </div>
+</div>
+
+<!-- LOCK MODAL -->
+<div class="modal-overlay" id="lockOverlay">
+  <div class="lock-card">
+    <button class="close-btn" id="lockClose" aria-label="Close">✕</button>
+    <h2 class="lock-title">Write My Favourite Person's Name</h2>
+    <p class="lock-sub">unlock the letter to find out</p>
+    <div class="lock-blocks" id="lockBlocks">
+      <input class="lock-input" maxlength="1" autocomplete="off" inputmode="text" aria-label="Letter 1">
+      <input class="lock-input" maxlength="1" autocomplete="off" inputmode="text" aria-label="Letter 2">
+      <input class="lock-input" maxlength="1" autocomplete="off" inputmode="text" aria-label="Letter 3">
+      <input class="lock-input" maxlength="1" autocomplete="off" inputmode="text" aria-label="Letter 4">
+    </div>
+    <p class="lock-status" id="lockStatus">&nbsp;</p>
+  </div>
+</div>
+
+<!-- LETTER MODAL -->
+<div class="modal-overlay" id="letterOverlay">
+  <div class="letter-card">
+    <button class="close-btn" id="letterClose" aria-label="Close">✕</button>
+    <h2 class="letter-heading">My Dearest Demi</h2>
+    <p class="letter-sub">9 months, and counting</p>
+    <div class="letter-body">
+      <p>Today marks our 9th monthsary. That's 9 whole months we have been together. I got to know you a little less than a year ago. The first time we met you assumed I were a boy, but honestly if I knew you were a girl I wouldn't even talk to you. That assumption might have been one of the best I've made.</p>
+
+      <p>That assumption led to us talking everyday, even though we were nothing more than just friends. You were a really considerate friend who would genuinely listen to me. Just the fact that you were so kind I wanted to be a help to you too, so when you told me about your rls problems I tried helping you. Futbl would talk to me about smth and I'd tell you, and you told me the relationship got better cuz of me, and for the first time in a long time I felt that I had finally been useful to someone. Your relationship with him didn't last though, but days after its end, it started our chapter.</p>
+
+      <p>Me and you became such good friends, and to be so honest with you, I haven't ever had a friend before or since then who has been better than you. You were truly my top 1 best friend I've ever had. You were such a perfect combination of care, fun and understanding that slowly, after weeks, I started falling for you. The gc would ship us before, and I could see how you kinda made them do it and went along with it rather than saying we were nothing more than friends. I said we were just friends, I told them why — we were best friends, cuz we were. Everyone still shipped us though, and I low-key kinda liked it.</p>
+
+      <p>Then one night we were texting in the gc, and I remember we used to sleep at the same time so we could sync our dreams (we should do these things again btw). I told you that day to wait for me for a bit cuz I was doing something. You said you'll wait, and it just slipped out — I said "ly." I genuinely thought I fucked up. Why would I just say it like that, and I was so embarrassed and worried on how you would take it, but then you replied with "oh" followed by "lyt." And till this very day it's my favourite "I love you" from you.</p>
+
+      <p>Ever since that day I was so in love with you, but I didn't wanna ruin our friendship. It was going so perfect, I could just mess it all up because of some feelings I had. But the thing was these feelings felt so special. I've had crushes in the past, nobody made me feel the way you did. They say God always gives you a gift in life which changes the trajectory of your course, and you've been that gift. Having met you is the most surreal thing ever, cuz how can I even comprehend the fact that a person who I met on a random night in August will be the person I spend 9 months with. 9 of the best months of my entire life.</p>
+
+      <p>And the day you told me you like me — oh my, I was caught off guard so bad. I panicked and started talking about how I don't think I can keep you happy in a relationship and stuff, even though I knew I would die for you to be happy with me. That's all I wanted, but I was so scared to let my emotions out. 2 days after, when you asked me to be your bf, I was in math class and just opened my phone. When I saw those msgs I just closed the phone as soon as I can and tried thinking, what do I do. I was so scared, the thoughts flew across my mind — "what if she's joking and will share it to everyone." I didn't know what to do, but I got the courage to say yes. I think I said smth like "yes demi I will." And I was so worried on what you'll say next, but when I found out you were being genuine, I cried — in the middle of class, I cried. I told the teacher I was having an allergic reaction and went to the bathroom. I cried for 5 minutes and then finally washed my face and left. I've never felt so emotional like that before.</p>
+
+      <p>Obviously, after we started dating, you put me through a roller coaster of emotions. Some were rough, but the ones which weren't will be memories stuck to my heart till the day I die.</p>
+
+      <p>So sweetheart, I just wanna say a few more things. You are genuinely the first person I've loved so much. I have never loved someone more. You are genuinely perfect. You do stuff I hate, but you do your best to get better. You don't judge me, and you make me feel comfortable sending you whatever I want. You give me the opportunity to get better rather than just being mad, and that's something I love about you. Often you're direct with things, which is smth I can never do, and that just shows your perfection. Something I love about you the most is that you don't get influenced by people so easily. You've never had me in your bio, and that was never a problem, until some bums said "she's not repping you while you're repping her so many times, it's not good" and blah blah. As much as I would love to be there, it's not a big deal. It never was a big deal till someone said it was, and that's just a problem I have. I care too much about what others say, which negatively affects our rls. The true love is in our dms, and that's what matters, not some bs other people come up with. It took me a while to realise this, but you were mature enough to know from the start.</p>
+
+      <p>What I don't like is when you don't reply to my msgs even when you're free and online, but I'm sure you have reasons to that. I just hate getting ignored, so that's just smth on me I guess. Nonetheless, I love talking to you as much as possible, so I constantly crave the feeling to do so. There's so much to say about you, I don't know where to end. I've just listed how I've felt in the past with you, and I don't even wanna get started on how I will feel and what I think about our future.</p>
+
+      <p>Demi, with all my heart, I just wanna say I really really love you, and I can't emphasise it enough, but you're truly everything for me.</p>
+    </div>
+    <div class="letter-signoff">
+      <span class="to">Forever yours,</span>
+      <span class="from">Shubi</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- floating hearts ----------
+  const heartsField = document.getElementById('heartsField');
+  const HEART_COUNT = 22;
+  for(let i=0;i<HEART_COUNT;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    const size = 10 + Math.random()*18;
+    const left = Math.random()*100;
+    const duration = 9 + Math.random()*9;
+    const delay = Math.random()*14;
+    const sway = 20 + Math.random()*60;
+    const opacity = 0.25 + Math.random()*0.4;
+    h.style.left = left + 'vw';
+    h.style.setProperty('--s', (0.6 + Math.random()*0.9).toFixed(2));
+    h.style.setProperty('--sway', sway + 'px');
+    h.style.setProperty('--o', opacity.toFixed(2));
+    h.style.animationDuration = duration + 's';
+    h.style.animationDelay = delay + 's';
+    h.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.9 1.4 6.4 4.3 5 6.6 3.9 9.3 4.8 12 7.9 14.7 4.8 17.4 3.9 19.7 5c2.9 1.4 3.7 4.9 1.6 7.9C18.7 16.7 12 21 12 21z"/></svg>`;
+    heartsField.appendChild(h);
+  }
+
+  // ---------- monthsary counter ----------
+  const startDate = new Date(2025, 9, 9); // October 9, 2025
+  function updateCounter(){
+    const now = new Date();
+    let months = (now.getFullYear() - startDate.getFullYear())*12 + (now.getMonth() - startDate.getMonth());
+    let anchor = new Date(startDate);
+    anchor.setMonth(anchor.getMonth() + months);
+    if(anchor > now){
+      months -= 1;
+      anchor = new Date(startDate);
+      anchor.setMonth(anchor.getMonth() + months);
+    }
+    const days = Math.floor((now - anchor) / (1000*60*60*24));
+    const monthLabel = months === 1 ? 'month' : 'months';
+    const dayLabel = days === 1 ? 'day' : 'days';
+    const text = days > 0 ? `${months} ${monthLabel}, ${days} ${dayLabel} together` : `${months} ${monthLabel} together`;
+    document.getElementById('counter').textContent = text;
+  }
+  updateCounter();
+
+  // ---------- envelope / lock / letter flow ----------
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const sealBtn = document.getElementById('sealBtn');
+  const lockOverlay = document.getElementById('lockOverlay');
+  const lockClose = document.getElementById('lockClose');
+  const lockBlocks = document.getElementById('lockBlocks');
+  const lockInputs = Array.from(lockBlocks.querySelectorAll('.lock-input'));
+  const lockStatus = document.getElementById('lockStatus');
+  const letterOverlay = document.getElementById('letterOverlay');
+  const letterClose = document.getElementById('letterClose');
+
+  const PASSWORD = 'DEMI';
+
+  function openLock(){
+    envelopeWrap.classList.add('opening');
+    setTimeout(()=>{
+      lockOverlay.classList.add('visible');
+      lockInputs.forEach(i => i.value = '');
+      lockStatus.textContent = '\u00A0';
+      lockInputs[0].focus();
+    }, 280);
+  }
+  function closeLock(){
+    lockOverlay.classList.remove('visible');
+    envelopeWrap.classList.remove('opening');
+  }
+
+  envelopeWrap.addEventListener('click', openLock);
+  envelopeWrap.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLock(); }
+  });
+  lockClose.addEventListener('click', closeLock);
+  lockOverlay.addEventListener('click', (e)=>{ if(e.target === lockOverlay) closeLock(); });
+
+  lockInputs.forEach((input, idx) => {
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/[^a-zA-Z]/g,'').slice(0,1).toUpperCase();
+      if(input.value && idx < lockInputs.length - 1){
+        lockInputs[idx+1].focus();
+      }
+      if(lockInputs.every(i => i.value.length === 1)){
+        checkPassword();
+      }
+    });
+    input.addEventListener('keydown', (e) => {
+      if(e.key === 'Backspace' && !input.value && idx > 0){
+        lockInputs[idx-1].focus();
+      }
+    });
+  });
+
+  function checkPassword(){
+    const attempt = lockInputs.map(i => i.value).join('');
+    if(attempt === PASSWORD){
+      lockStatus.textContent = 'That\'s her ❤️';
+      setTimeout(()=>{
+        closeLock();
+        openLetter();
+      }, 500);
+    } else {
+      lockStatus.textContent = 'Try again, sweetheart';
+      lockBlocks.classList.add('shake');
+      setTimeout(()=>{
+        lockBlocks.classList.remove('shake');
+        lockInputs.forEach(i => i.value = '');
+        lockInputs[0].focus();
+      }, 450);
+    }
+  }
+
+  function openLetter(){
+    letterOverlay.classList.add('visible');
+  }
+  function closeLetter(){
+    letterOverlay.classList.remove('visible');
+    envelopeWrap.classList.remove('opening');
+  }
+  letterClose.addEventListener('click', closeLetter);
+  letterOverlay.addEventListener('click', (e)=>{ if(e.target === letterOverlay) closeLetter(); });
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      if(letterOverlay.classList.contains('visible')) closeLetter();
+      else if(lockOverlay.classList.contains('visible')) closeLock();
+    }
+  });
+</script>
+
+</body>
+</html>
